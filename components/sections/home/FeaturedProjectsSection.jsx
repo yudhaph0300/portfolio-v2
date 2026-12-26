@@ -3,33 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-
-const projects = [
-   {
-      number: "01",
-      title: "Koperasi Simpan Pinjam",
-      description: "A web-based system for centrally managing members, savings, loans, and payments, featuring an informative dashboard.",
-      tags: ["NextJS", "Supabase", "Fullstack"],
-      image: "/assets/projects/ksp-sf.jpg",
-      accent: "coral",
-   },
-   {
-      number: "02",
-      title: "Arjuna",
-      description: "A digital platform for the submission and management of scientific journal accreditation.",
-      tags: ["NextJS", "API Integration", "Frontend"],
-      image: "/assets/projects/arjuna.jpg",
-      accent: "lime",
-   },
-   {
-      number: "03",
-      title: "Rancamaya",
-      description: "A hotel website showcasing rooms, facilities, dining options, promotions, and various guest experiences at R Hotel Rancamaya.",
-      tags: ["NextJS", "API Integration", "Frontend"],
-      image: "/assets/projects/rancamaya.jpg",
-      accent: "blue",
-   },
-];
+import { projects } from "../../../data/projects";
 
 function FeaturedProjectCard({ project, styles }) {
    const cardRef = useRef(null);
@@ -43,7 +17,7 @@ function FeaturedProjectCard({ project, styles }) {
       <a
          ref={cardRef}
          className={`${styles.projectCard} ${styles[`projectCard${project.accent}`]}`}
-         href={`/project/${project.title.toLowerCase().replaceAll(" ", "-")}`}
+         href={`/project/${project.slug}`}
       >
          <div className={styles.projectCardImageWrap}>
             <motion.div className={styles.projectCardImageParallax} style={{ y: imageY }}>

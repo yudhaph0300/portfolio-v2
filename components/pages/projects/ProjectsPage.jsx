@@ -4,39 +4,7 @@ import PillNav from "../../reusable/PillNav/PillNav";
 import ParallaxImage from "../../reusable/ParallaxImage/ParallaxImage";
 import FooterSection from "../../reusable/FooterSection/FooterSection";
 import styles from "./ProjectsPage.module.css";
-
-const projects = [
-   {
-      number: "01",
-      slug: "koperasi-simpan-pinjam",
-      title: "Koperasi Simpan Pinjam",
-      type: "Personal Project",
-      description: "A centralized workspace for managing members, savings, loans, and payments through a clear operational dashboard.",
-      tags: ["Next.js", "Supabase", "Fullstack"],
-      image: "/assets/projects/ksp-sf.jpg",
-      accent: "coral",
-   },
-   {
-      number: "02",
-      slug: "arjuna",
-      title: "Arjuna",
-      type: "Freelance work at PT Planet",
-      description: "A focused digital platform for submitting and managing scientific journal accreditation workflows.",
-      tags: ["Next.js", "API Integration", "Frontend"],
-      image: "/assets/projects/arjuna.jpg",
-      accent: "lime",
-   },
-   {
-      number: "03",
-      slug: "rancamaya",
-      title: "Rancamaya",
-      type: "Freelance work at PT Planet",
-      description: "A refined hotel experience that brings rooms, dining, facilities, promotions, and guest experiences together.",
-      tags: ["Next.js", "API Integration", "Frontend"],
-      image: "/assets/projects/rancamaya.jpg",
-      accent: "blue",
-   },
-];
+import { projects } from "../../../data/projects";
 
 function ProjectCard({ project }) {
    return (
@@ -88,7 +56,7 @@ export default function ProjectsPage() {
          </section>
          <section className={styles.projects} aria-label="Selected projects">
             <div className={styles.sectionHeading}>
-               <span>03 projects</span>
+               <span>{String(projects.length).padStart(2, "0")} projects</span>
                <span>Web Development</span>
             </div>
             <div className={styles.grid}>
